@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vinayak | Founder &amp; CEO — Stark Space Vision Industrial (SSVI)</title>
+  <meta
+    name="description"
+    content="Portfolio of Vinayak, Founder &amp; CEO of Stark Space Vision Industrial (SSVI). 3D CAD, Spatial Automation, Multi-Material 3D Printing, and Aerospace Prototyping."
+  />
+  <style>
+    /* ==========================================================================
+       Apple-Inspired Silver & Frosted Glass Design System
+       ========================================================================== */
+    :root {
+      /* Neutral Silver & Platinum Surfaces (No dark-blue/black, no flat white) */
+      --bg-canvas: #e8ebf1;
+      --bg-gradient-top: #f2f4f8;
+      --bg-gradient-mid: #e6e9f0;
+      --bg-gradient-bot: #dde1ea;
+
+      /* Frosted Glass Layers */
+      --glass-surface: rgba(250, 251, 254, 0.58);
+      --glass-surface-strong: rgba(252, 253, 255, 0.78);
+      --glass-surface-subtle: rgba(242, 244, 249, 0.48);
+      --glass-modal: rgba(248, 250, 253, 0.90);
+
+      /* Borders & Specular Highlights */
+      --border-glass: rgba(255, 255, 255, 0.72);
+      --border-hairline: rgba(132, 142, 160, 0.22);
+      --border-hover: rgba(98, 112, 134, 0.36);
+
+      /* Typography Colors */
+      --text-primary: #1a1c20;
+      --text-secondary: #4c525d;
+      --text-tertiary: #6e7582;
+
+      /* Metallic & Titanium Accents */
+      --accent-titanium: #2b3340;
+      --accent-steel: #3d5a80;
+      --accent-steel-soft: rgba(61, 90, 128, 0.10);
+      --accent-silver-pill: rgba(226, 230, 238, 0.72);
+
+      /* Elevation & Depth */
+      --shadow-glass:
+        0 10px 30px -10px rgba(31, 38, 52, 0.10),
+        0 2px 8px -2px rgba(31, 38, 52, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --shadow-glass-hover:
+        0 20px 42px -12px rgba(31, 38, 52, 0.16),
+        0 6px 14px -4px rgba(31, 38, 52, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      --shadow-modal:
+        0 32px 72px -16px rgba(24, 30, 42, 0.24),
+        0 8px 24px -6px rgba(24, 30, 42, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+      /* Radii & Motion */
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --radius-pill: 9999px;
+      --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Layout */
+      --container-max: 1160px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+        "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(
+        155deg,
+        var(--bg-gradient-top) 0%,
+        var(--bg-gradient-mid) 48%,
+        var(--bg-gradient-bot) 100%
+      );
+      background-attachment: fixed;
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Silver Mesh Layer for Frosted Glass Depth */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.72;
+    }
+
+    .orb-1 {
+      width: 540px;
+      height: 540px;
+      top: -140px;
+      left: -100px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(212, 220, 232, 0.45) 70%);
+    }
+
+    .orb-2 {
+      width: 620px;
+      height: 620px;
+      top: 12%;
+      right: -160px;
+      background: radial-gradient(circle, rgba(203, 214, 228, 0.72) 0%, rgba(228, 232, 240, 0.2) 72%);
+    }
+
+    .orb-3 {
+      width: 520px;
+      height: 520px;
+      bottom: -140px;
+      left: 24%;
+      background: radial-gradient(circle, rgba(218, 222, 230, 0.85) 0%, rgba(196, 205, 220, 0.25) 75%);
+    }
+
+    /* Subtle Engineering Grid Overlay */
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(120, 132, 152, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(120, 132, 152, 0.055) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 10%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 10%, transparent 80%);
+    }
+
+    /* Container & Section Layout */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 84px 0;
+      position: relative;
+    }
+
+    /* Reusable Glass Surface */
+    .glass-card {
+      background: var(--glass-surface);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border-glass);
+      outline: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass);
+      transition:
+        transform 0.38s var(--ease-apple),
+        box-shadow 0.38s var(--ease-apple),
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+    }
+
+    /* ==========================================================================
+       Header / Floating Glass Navbar
+       ========================================================================== */
+    .navbar-wrap {
+      position: sticky;
+      top: 16px;
+      z-index: 100;
+      padding: 0 24px;
+      pointer-events: none;
+    }
+
+    .navbar {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 10px 14px 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(248, 250, 253, 0.72);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      outline: 1px solid rgba(132, 142, 160, 0.2);
+      border-radius: var(--radius-pill);
+      box-shadow:
+        0 12px 28px -10px rgba(28, 34, 46, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-size: 0.96rem;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #2b3340, #4a5568);
+      color: #f4f6f9;
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 10px rgba(34, 41, 54, 0.18);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(180deg, #2d3440 0%, #1c2028 100%);
+      color: #f7f8fa;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow:
+        0 6px 14px -4px rgba(28, 32, 40, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: transform 0.25s var(--ease-apple), box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 10px 18px -4px rgba(28, 32, 40, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      width: 38px;
+      height: 38px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .mobile-drawer {
+      display: none;
+      max-width: var(--container-max);
+      margin: 10px auto 0;
+      padding: 12px;
+      background: rgba(250, 251, 254, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-glass);
+      outline: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass);
+      pointer-events: auto;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-drawer a {
+      text-decoration: none;
+      color: var(--text-primary);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .mobile-drawer a:hover {
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    /* ==========================================================================
+       Section Headings
+       ========================================================================== */
+    .section-header {
+      margin-bottom: 40px;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      outline: 1px solid var(--border-hairline);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-steel);
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(31, 38, 52, 0.04);
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-steel);
+    }
+
+    h2.section-title {
+      font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    /* ==========================================================================
+       1. Hero Section
+       ========================================================================== */
+    .hero {
+      padding: 58px 0 64px;
+    }
+
+    .hero-shell {
+      padding: 44px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(241, 244, 250, 0.54) 100%
+      );
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      outline: 1px solid rgba(125, 138, 158, 0.22);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2f7d5b;
+      box-shadow: 0 0 0 4px rgba(47, 125, 91, 0.16);
+    }
+
+    .hero-name {
+      font-size: clamp(2.6rem, 5.4vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.04;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.06rem, 1.8vw, 1.28rem);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--accent-steel);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .hero-bio {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.68;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.28s var(--ease-apple), box-shadow 0.28s ease, background-color 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #2d3440 0%, #1b1f27 100%);
+      color: #f6f8fb;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 20px -6px rgba(27, 31, 39, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px -6px rgba(27, 31, 39, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      outline: 1px solid var(--border-hairline);
+      box-shadow: 0 4px 12px rgba(31, 38, 52, 0.06);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Right Spatial Telemetry Panel */
+    .hero-visual {
+      background: linear-gradient(
+        160deg,
+        rgba(235, 239, 246, 0.85) 0%,
+        rgba(218, 224, 235, 0.58) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      outline: 1px solid rgba(132, 142, 160, 0.22);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 14px 30px -14px rgba(31, 38, 52, 0.16);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .visual-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .orbital-stage {
+      position: relative;
+      height: 186px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(180deg, rgba(247, 249, 252, 0.75) 0%, rgba(226, 231, 240, 0.65) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .orbital-svg {
+      width: 164px;
+      height: 164px;
+    }
+
+    .spin-slow {
+      transform-origin: center;
+      animation: orbitSpin 28s linear infinite;
+    }
+
+    .spin-reverse {
+      transform-origin: center;
+      animation: orbitSpinReverse 18s linear infinite;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .visual-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .visual-chip {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .visual-chip-label {
+      display: block;
+      font-size: 0.71rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-tertiary);
+      margin-bottom: 2px;
+    }
+
+    .visual-chip-val {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Quick Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .stat-card {
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      outline: 1px solid rgba(132, 142, 160, 0.16);
+      box-shadow: 0 6px 18px -8px rgba(31, 38, 52, 0.08);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .stat-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(220, 226, 236, 0.78));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      display: grid;
+      place-items: center;
+      color: var(--accent-steel);
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(31, 38, 52, 0.07);
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       2. Company Overview (SSVI)
+       ========================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-glass-hover);
+    }
+
+    .bento-span-7 { grid-column: span 7; }
+    .bento-span-5 { grid-column: span 5; }
+    .bento-span-4 { grid-column: span 4; }
+
+    .bento-highlight {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.78) 0%,
+        rgba(227, 233, 242, 0.64) 100%
+      );
+    }
+
+    .bento-icon-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      outline: 1px solid var(--border-hairline);
+      display: grid;
+      place-items: center;
+      color: var(--accent-titanium);
+      box-shadow: 0 4px 12px rgba(31, 38, 52, 0.06);
+    }
+
+    .bento-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .bento-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.62;
+    }
+
+    .milestone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-steel-soft);
+      color: var(--accent-steel);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pillar-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pillar-tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(132, 142, 160, 0.2);
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       3. Interactive Projects Section
+       ========================================================================== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(248, 250, 253, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      outline: 1px solid var(--border-hairline);
+      box-shadow: 0 6px 20px -8px rgba(31, 38, 52, 0.08);
+      width: fit-content;
+      max-width: 100%;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.87rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.25s var(--ease-apple);
+    }
+
+    .filter-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(180deg, #ffffff 0%, #eef1f7 100%);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 4px 12px -2px rgba(31, 38, 52, 0.12),
+        0 1px 2px rgba(31, 38, 52, 0.06);
+    }
+
+    .filter-count {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(132, 142, 160, 0.14);
+      color: var(--text-secondary);
+    }
+
+    .filter-btn.active .filter-count {
+      background: var(--accent-steel-soft);
+      color: var(--accent-steel);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card:hover,
+    .project-card:focus-visible {
+      transform: translateY(-5px) scale(1.005);
+      box-shadow: var(--shadow-glass-hover);
+      background: var(--glass-surface-strong);
+      outline: 1px solid var(--border-hover);
+    }
+
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    .project-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .project-icon-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(223, 229, 239, 0.72));
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      outline: 1px solid rgba(132, 142, 160, 0.18);
+      display: grid;
+      place-items: center;
+      color: var(--accent-steel);
+      box-shadow: 0 4px 12px rgba(31, 38, 52, 0.06);
+    }
+
+    .project-cat-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(132, 142, 160, 0.2);
+      color: var(--text-secondary);
+    }
+
+    .project-title {
+      font-size: 1.16rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.58;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(232, 236, 244, 0.75);
+      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(132, 142, 160, 0.16);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent-steel);
+    }
+
+    .project-arrow {
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.25s var(--ease-apple);
+    }
+
+    .project-card:hover .project-arrow {
+      transform: translateX(4px);
+    }
+
+    /* ==========================================================================
+       4. Tech Stack & Skills
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-glass-hover);
+      background: var(--glass-surface-strong);
+    }
+
+    .skill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      outline: 1px solid rgba(132, 142, 160, 0.16);
+      display: grid;
+      place-items: center;
+      color: var(--accent-titanium);
+    }
+
+    .skill-domain {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+    }
+
+    .skill-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .skill-desc {
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* ==========================================================================
+       5. Contact / Footer
+       ========================================================================== */
+    .contact-section {
+      padding-bottom: 48px;
+    }
+
+    .contact-panel {
+      padding: 38px;
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.76) 0%,
+        rgba(229, 234, 243, 0.62) 100%
+      );
+    }
+
+    .contact-copy {
+      max-width: 540px;
+    }
+
+    .contact-copy h2 {
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .contact-copy p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      outline: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 6px 14px -6px rgba(31, 38, 52, 0.1);
+      transition: transform 0.25s var(--ease-apple), box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+      background: #ffffff;
+      box-shadow: 0 12px 22px -6px rgba(31, 38, 52, 0.16);
+    }
+
+    footer {
+      padding: 24px 0 42px;
+      color: var(--text-tertiary);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(132, 142, 160, 0.2);
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-meta a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-meta a:hover {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Project Detail Modal
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(28, 34, 46, 0.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--glass-modal);
+      backdrop-filter: blur(32px) saturate(180%);
+      -webkit-backdrop-filter: blur(32px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      outline: 1px solid rgba(132, 142, 160, 0.24);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-modal);
+      padding: 34px;
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.34s var(--ease-apple);
+      position: relative;
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--text-primary);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: #ffffff;
+      transform: rotate(90deg);
+    }
+
+    .modal-category {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-steel);
+      margin-bottom: 4px;
+    }
+
+    .modal-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .modal-summary {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.66;
+      margin-bottom: 22px;
+    }
+
+    .modal-section-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-tertiary);
+      margin-bottom: 10px;
+    }
+
+    .modal-specs {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .modal-specs li {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      outline: 1px solid rgba(132, 142, 160, 0.14);
+      font-size: 0.91rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .spec-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-steel);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .modal-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .modal-stack span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(226, 231, 240, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      color: var(--text-primary);
+    }
+
+    .modal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(132, 142, 160, 0.2);
+    }
+
+    .modal-nav-btn {
+      appearance: none;
+      border: 1px solid var(--border-hairline);
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-nav-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease-apple), transform 0.65s var(--ease-apple);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-span-7,
+      .bento-span-5,
+      .bento-span-4 {
+        grid-column: span 12;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      section {
+        padding: 58px 0;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero-shell {
+        padding: 26px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-bar {
+        border-radius: var(--radius-md);
+        width: 100%;
+      }
+
+      .contact-panel {
+        padding: 26px;
+      }
+
+      .modal-dialog {
+        padding: 24px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .spin-slow, .spin-reverse { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Silver Frosted Background -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Floating Glass Navigation -->
+  <header class="navbar-wrap">
+    <nav class="navbar" aria-label="Primary Navigation">
+      <a href="#top" class="brand">
+        <span class="brand-mark">SSVI</span>
+        <span>Vinayak</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#overview">SSVI Overview</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Tech Stack</a></li>
+        <li><a href="#contact">Connect</a></li>
+      </ul>
+
+      <a href="#projects" class="nav-cta">
+        Explore 9+ Builds
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#overview">SSVI Overview</a>
+      <a href="#projects">Projects (9)</a>
+      <a href="#skills">Tech Stack &amp; Skills</a>
+      <a href="#contact">Contact &amp; Links</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="glass-card hero-shell reveal">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-badge">
+                <span class="status-pulse" aria-hidden="true"></span>
+                Stark Space Vision Industrial (SSVI) &middot; Portfolio
+              </div>
+              <h1 class="hero-name">Vinayak</h1>
+              <p class="hero-title">
+                Founder &amp; CEO, Stark Space Vision Industrial | 3D CAD &amp; Spatial Automation Builder
+              </p>
+              <p class="hero-bio">
+                Designing next-generation aerospace prototypes, spatial automation interfaces, and precision multi-material 3D printed hardware. Leading SSVI from concept CAD architectures and embedded Raspberry Pi robotics to real-world industrial innovation.
+              </p>
+              <div class="hero-actions">
+                <a href="#projects" class="btn-primary">
+                  View Interactive Projects
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+                <a href="#overview" class="btn-glass">About SSVI</a>
+              </div>
+            </div>
+
+            <!-- Spatial Telemetry & Aerospace Schematic Card -->
+            <div class="hero-visual" aria-label="SSVI Engineering Overview Graphic">
+              <div class="visual-header">
+                <span>SSVI Spatial Core</span>
+                <span>CAD &bull; Pi &bull; HUD</span>
+              </div>
+              <div class="orbital-stage">
+                <svg class="orbital-svg" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+                  <circle cx="100" cy="100" r="82" stroke="rgba(61, 90, 128, 0.20)" stroke-width="1.2" stroke-dasharray="4 6" class="spin-slow" />
+                  <circle cx="100" cy="100" r="60" stroke="rgba(43, 51, 64, 0.24)" stroke-width="1.4" stroke-dasharray="18 8" class="spin-reverse" />
+                  <circle cx="100" cy="100" r="36" fill="rgba(255,255,255,0.68)" stroke="rgba(61, 90, 128, 0.35)" stroke-width="1.5" />
+                  <path d="M100 56v88M56 100h88" stroke="rgba(61, 90, 128, 0.25)" stroke-width="1" />
+                  <polygon points="100,72 124,100 100,128 76,100" fill="rgba(61, 90, 128, 0.14)" stroke="#3d5a80" stroke-width="1.6" />
+                  <circle cx="100" cy="100" r="6" fill="#2b3340" />
+                  <circle cx="182" cy="100" r="4" fill="#3d5a80" />
+                  <circle cx="40" cy="100" r="3.5" fill="#4c525d" />
+                </svg>
+              </div>
+              <div class="visual-meta-grid">
+                <div class="visual-chip">
+                  <span class="visual-chip-label">Primary Focus</span>
+                  <span class="visual-chip-val">Aerospace &amp; Spatial AI</span>
+                </div>
+                <div class="visual-chip">
+                  <span class="visual-chip-label">Fabrication</span>
+                  <span class="visual-chip-val">Multi-Material 3D</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                  <path d="M2 17l10 5 10-5"></path>
+                  <path d="M2 12l10 5 10-5"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value">9+ Prototypes</div>
+                <div class="stat-label">Spacecraft concepts, HUD AI, drone airframes &amp; spatial utilities</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value">Ratan Tata Innovation Hub Applicant</div>
+                <div class="stat-label">Advancing SSVI toward institutional incubation &amp; hardware R&amp;D</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <path d="M9 9h6v6H9z"></path>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="stat-value">Multi-Material 3D Printing &amp; Spatial Automation</div>
+                <div class="stat-label">Precision AutoCAD &amp; Bambu Studio manufacturing workflows</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Company Overview (SSVI) -->
+    <section id="overview">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Company Overview
+          </div>
+          <h2 class="section-title">Stark Space Vision Industrial (SSVI)</h2>
+          <p class="section-subtitle">
+            An engineering-first venture uniting aerospace prototyping, human-centric spatial automation, and advanced multi-material additive manufacturing under one cohesive R&amp;D roadmap.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="glass-card bento-card bento-span-7 bento-highlight reveal">
+            <div>
+              <div class="bento-icon-pill" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                  <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                  <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                </svg>
+              </div>
+              <h3 style="margin-top: 18px;">Space Technology &amp; Modular Aerospace Prototyping</h3>
+              <p>
+                SSVI engineers modular spacecraft and aerial systems designed for adaptability—combining multi-camera vision arrays, articulated robotic manipulators, Raspberry Pi flight/control logic, and vectored 270-degree propulsion concepts into testable physical builds.
+              </p>
+            </div>
+            <div class="pillar-list">
+              <span class="pillar-tag">Modular Spacecraft</span>
+              <span class="pillar-tag">Vectored Thrusters</span>
+              <span class="pillar-tag">4-Camera Telemetry</span>
+              <span class="pillar-tag">Embedded Control</span>
+            </div>
+          </article>
+
+          <article class="glass-card bento-card bento-span-5 reveal">
+            <div>
+              <span class="milestone-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                </svg>
+                Venture Milestone
+              </span>
+              <h3 style="margin-top: 16px;">Ratan Tata Innovation Hub Applicant</h3>
+              <p>
+                SSVI has reached the Ratan Tata Innovation Hub application milestone—positioning our spatial automation software, modular aerial platforms, and rapid additive manufacturing pipeline for mentorship, institutional validation, and scalable industrial deployment.
+              </p>
+            </div>
+            <div class="pillar-list">
+              <span class="pillar-tag">Deep-Tech Venture</span>
+              <span class="pillar-tag">Hardware + AI IP</span>
+            </div>
+          </article>
+
+          <article class="glass-card bento-card bento-span-4 reveal">
+            <div>
+              <div class="bento-icon-pill" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path>
+                  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path>
+                  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path>
+                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+                </svg>
+              </div>
+              <h3 style="margin-top: 16px;">Spatial Automation</h3>
+              <p>
+                Natural human-machine interaction powered by dual-hand gesture recognition, voice pipelines, and holographic HUD overlays—eliminating friction between operator intent and physical/digital execution.
+              </p>
+            </div>
+          </article>
+
+          <article class="glass-card bento-card bento-span-4 reveal">
+            <div>
+              <div class="bento-icon-pill" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                  <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                  <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                </svg>
+              </div>
+              <h3 style="margin-top: 16px;">Multi-Material 3D Printing</h3>
+              <p>
+                End-to-end CAD engineering in AutoCAD and slicing optimization in Bambu Studio—producing structural drone frames, multi-color custom brand models, and functional mechanical enclosures.
+              </p>
+            </div>
+          </article>
+
+          <article class="glass-card bento-card bento-span-4 reveal">
+            <div>
+              <div class="bento-icon-pill" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <h3 style="margin-top: 16px;">Civic &amp; Utility Systems</h3>
+              <p>
+                Beyond aerospace, SSVI builds practical full-stack infrastructure—from coordinate-based universal addressing (GridTag) to community cyber safety education protecting users against digital fraud.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Projects Section -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Interactive Archive
+          </div>
+          <h2 class="section-title">Featured Prototypes &amp; Systems</h2>
+          <p class="section-subtitle">
+            Filter across disciplines and select any project card to inspect full architectural details, hardware specifications, and implementation stacks.
+          </p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="All" role="tab" aria-selected="true">
+            All <span class="filter-count">9</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="Aerospace & Hardware" role="tab" aria-selected="false">
+            Aerospace &amp; Hardware <span class="filter-count">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="AI & Software" role="tab" aria-selected="false">
+            AI &amp; Software <span class="filter-count">3</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="3D & Design" role="tab" aria-selected="false">
+            3D &amp; Design <span class="filter-count">2</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="Community" role="tab" aria-selected="false">
+            Community <span class="filter-count">1</span>
+          </button>
+        </div>
+
+        <!-- Projects Grid (Populated cleanly by JS for interactive modals + clean DOM) -->
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Tech Stack & Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Capabilities
+          </div>
+          <h2 class="section-title">Tech Stack &amp; Engineering Skills</h2>
+          <p class="section-subtitle">
+            A cross-disciplinary toolkit spanning precision mechanical CAD, multi-material additive fabrication, embedded computing, full-stack software, and spatial AI.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="glass-card skill-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 20h20"></path>
+                  <path d="M5 20V8l7-5 7 5v12"></path>
+                  <path d="M9 20v-6h6v6"></path>
+                </svg>
+              </div>
+              <span class="skill-domain">Precision CAD</span>
+            </div>
+            <h3 class="skill-name">AutoCAD</h3>
+            <p class="skill-desc">
+              2D/3D mechanical drafting, structural airframe geometry, tolerance planning, and modular assembly design.
+            </p>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path>
+                  <path d="M12 12l8-4.5"></path>
+                  <path d="M12 12v9"></path>
+                  <path d="M12 12L4 7.5"></path>
+                </svg>
+              </div>
+              <span class="skill-domain">Slicing &amp; Toolpaths</span>
+            </div>
+            <h3 class="skill-name">Bambu Studio</h3>
+            <p class="skill-desc">
+              Multi-plate print preparation, infill weight optimization, support engineering, and multi-filament color mapping.
+            </p>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                  <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+                </svg>
+              </div>
+              <span class="skill-domain">Embedded Systems</span>
+            </div>
+            <h3 class="skill-name">Raspberry Pi</h3>
+            <p class="skill-desc">
+              Onboard flight/rover compute, multi-camera telemetry routing, GPIO actuator control, and edge vision pipelines.
+            </p>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                  <polyline points="2 17 12 22 22 17"></polyline>
+                  <polyline points="2 12 12 17 22 12"></polyline>
+                </svg>
+              </div>
+              <span class="skill-domain">Additive Manufacturing</span>
+            </div>
+            <h3 class="skill-name">Multi-Material 3D Printing</h3>
+            <p class="skill-desc">
+              Combining rigid structural polymers, flexible joints, and multi-material aesthetic branding for functional prototypes.
+            </p>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <span class="skill-domain">Web &amp; Systems</span>
+            </div>
+            <h3 class="skill-name">Full Stack Development</h3>
+            <p class="skill-desc">
+              Interactive web applications, geolocation PIN architectures, clean Apple-inspired UI systems, and backend logic.
+            </p>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"></path>
+                  <path d="M5 10a7 7 0 0 0 14 0"></path>
+                  <line x1="12" y1="17" x2="12" y2="22"></line>
+                </svg>
+              </div>
+              <span class="skill-domain">Human-Machine UX</span>
+            </div>
+            <h3 class="skill-name">AI &amp; Gesture Interfaces</h3>
+            <p class="skill-desc">
+              Dual-hand spatial tracking, voice command orchestration, holographic HUDs, and photo-to-3D generation workflows.
+            </p>
+          </article>
+
+          <article class="glass-card skill-card reveal">
+            <div class="skill-head">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+              </div>
+              <span class="skill-domain">Visual Storytelling</span>
+            </div>
+            <h3 class="skill-name">CapCut</h3>
+            <p class="skill-desc">
+              Product showcase editing, prototype demo reels, technical explainers, and community cyber-safety awareness media.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact / Footer -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="glass-card contact-panel reveal">
+          <div class="contact-copy">
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Open for Collaboration &amp; Incubation
+            </div>
+            <h2>Build the next spatial &amp; hardware frontier with SSVI.</h2>
+            <p>
+              Connect with Vinayak for aerospace &amp; 3D CAD prototyping, spatial automation partnerships, Ratan Tata Innovation Hub initiatives, or engineering roles.
+            </p>
+          </div>
+
+          <div class="social-links" aria-label="External Profiles">
+            <a href="https://github.com/musinivinayak1-web" target="_blank" rel="noopener noreferrer" class="social-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+              </svg>
+              GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/in/musini-v-08833a280?utm_source=share&amp;utm_campaign=share_via&amp;utm_content=profile&amp;utm_medium=android_app" target="_blank" rel="noopener noreferrer" class="social-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/>
+              </svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          &copy; <span id="yearNow"></span> Vinayak &mdash; Stark Space Vision Industrial (SSVI). Engineered as a single-file web experience.
+        </div>
+        <div class="footer-meta">
+          <a href="#top">Back to Top</a>
+          <a href="#overview">SSVI</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Stack</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Detail Modal -->
+  <div
+    class="modal-backdrop"
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog" role="document">
+      <div class="modal-top">
+        <div class="modal-title-group">
+          <div class="project-icon-box" id="modalIcon" aria-hidden="true"></div>
+          <div>
+            <span class="modal-category" id="modalCategory"></span>
+            <h3 class="modal-title" id="modalTitle"></h3>
+          </div>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <p class="modal-summary" id="modalSummary"></p>
+
+      <div class="modal-section-label">Key Architecture &amp; Specifications</div>
+      <ul class="modal-specs" id="modalSpecs"></ul>
+
+      <div class="modal-section-label">Tools &amp; Technologies</div>
+      <div class="modal-stack" id="modalStack"></div>
+
+      <div class="modal-nav">
+        <button type="button" class="modal-nav-btn" id="modalPrev">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          Previous
+        </button>
+        <span id="modalCounter" style="font-size: 0.82rem; color: var(--text-tertiary); font-weight: 600;"></span>
+        <button type="button" class="modal-nav-btn" id="modalNext">
+          Next
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------------------
+         Project Data (All 9 Required SSVI & Personal Projects)
+         ------------------------------------------------------------------------ */
+      const projects = [
+        {
+          id: "cosmo-voyager",
+          title: "Cosmo-Voyager",
+          category: "Aerospace & Hardware",
+          shortDesc:
+            "Modular spacecraft and aerial prototype featuring dual robotic arms, solar panels, a 4-camera vision array, Raspberry Pi control, and a 270-degree rotating thruster.",
+          fullDesc:
+            "Cosmo-Voyager is SSVI's flagship modular spacecraft and aerial testbed engineered to explore versatile orbital and atmospheric maneuvering. Its reconfigurable chassis integrates power harvesting, optical situational awareness, and articulated robotic manipulation under unified embedded control.",
+          specs: [
+            "Dual articulated robotic arms for payload handling and docking experiments",
+            "Integrated deployable solar panel arrays for auxiliary power generation",
+            "4-camera directional vision array delivering 360° telemetry awareness",
+            "Raspberry Pi central compute node orchestrating sensors and actuation",
+            "270-degree rotating vectored thruster assembly for agile thrust redirection"
+          ],
+          stack: ["AutoCAD", "Raspberry Pi", "Multi-Material 3D Printing", "4-Camera Vision", "Robotics"],
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>`
+        },
+        {
+          id: "jarvis-friday",
+          title: "Jarvis & Friday AI Assistant",
+          category: "AI & Software",
+          shortDesc:
+            "Dual-hand gesture and voice-controlled holographic HUD assistant built for natural spatial workflows and rapid command execution.",
+          fullDesc:
+            "Designed as a spatial command layer for engineering and productivity, Jarvis & Friday pairs real-time computer-vision hand tracking with conversational voice input inside a clean holographic heads-up display.",
+          specs: [
+            "Dual-hand gesture tracking for pinch, rotate, zoom, and spatial selection",
+            "Low-latency voice recognition pipeline for hands-free assistant invocation",
+            "Layered holographic HUD interface displaying live context and system telemetry",
+            "Built to complement CAD inspection and SSVI spatial automation workflows"
+          ],
+          stack: ["AI & Gesture Interfaces", "Computer Vision", "Voice Control", "Spatial HUD", "Full Stack"],
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>`
+        },
+        {
+          id: "3d-cad-studio",
+          title: "3D CAD Studio",
+          category: "3D & Design",
+          shortDesc:
+            "Apple-styled 3D modeling application with streamlined viewport controls and Photo-to-3D generation capabilities.",
+          fullDesc:
+            "3D CAD Studio reimagines desktop modeling with an approachable, frosted-glass Apple-inspired workspace—bridging rapid Photo-to-3D mesh synthesis with precision geometry editing for makers and product designers.",
+          specs: [
+            "Photo-to-3D generation workflow converting reference imagery into editable meshes",
+            "Minimalist Apple-inspired glass UI prioritizing viewport clarity and low cognitive load",
+            "Transform, scale, and mesh inspection tools tailored for 3D printing prep",
+            "Export-ready pipeline compatible with downstream slicing in Bambu Studio"
+          ],
+          stack: ["3D Modeling", "Photo-to-3D AI", "Full Stack Development", "Frosted Glass UI"],
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>`
+        },
+        {
+          id: "modular-drone-frame",
+          title: "Modular 3D Drone Frame",
+          category: "Aerospace & Hardware",
+          shortDesc:
+            "Weight-optimized, multi-part 3D printable drone frame engineered in AutoCAD and tuned in Bambu Studio for rapid field replacement.",
+          fullDesc:
+            "Built to minimize print mass without sacrificing structural rigidity, this multi-part UAV airframe lets damaged arms or mounts be swapped individually rather than reprinting an entire unibody chassis.",
+          specs: [
+            "Parametric multi-part architecture separating core avionics bay from motor arms",
+            "Weight-optimized internal geometry and strategic infill tuning in Bambu Studio",
+            "AutoCAD tolerance verification for clean snap-fit and fastener alignment",
+            "Supports multi-material printing for vibration damping and reinforced mounts"
+          ],
+          stack: ["AutoCAD", "Bambu Studio", "Multi-Material 3D Printing", "UAV Airframe Design"],
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.5 8.5 7 7M15.5 8.5l-7 7"/></svg>`
+        },
+        {
+          id: "gridtag",
+          title: "GridTag",
+          category: "AI & Software",
+          shortDesc:
+            "Latitude/longitude-based universal address PIN system complete with deterministic apartment and unit sub-codes.",
+          fullDesc:
+            "GridTag solves imprecise street addressing by encoding exact latitude and longitude coordinates into concise, human-shareable universal PINs—extended with structured sub-codes for multi-story apartments and complex campuses.",
+          specs: [
+            "Deterministic coordinate encoding from GPS latitude/longitude to compact GridTag PIN",
+            "Apartment, floor, and unit sub-code extension for high-density vertical delivery",
+            "Bidirectional instant lookup between coordinates and universal GridTag identifiers",
+            "Designed for logistics, emergency response, and unmapped geographic regions"
+          ],
+          stack: ["Full Stack Development", "Geospatial Algorithms", "Address Indexing", "Web UI"],
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`
+        },
+        {
+          id: "ironman-suit-concept",
+          title: "Iron Man-Style Suit Concept",
+          category: "Aerospace & Hardware",
+          shortDesc:
+            "Conceptual wearable hardware and spatial automation architecture developed under Stark Space Vision Industrial.",
+          fullDesc:
+            "An exploratory SSVI engineering concept combining articulated armored ergonomics, wearable telemetry overlays, and spatial automation cues into a unified next-gen exoskeleton and HUD system blueprint.",
+          specs: [
+            "Articulated multi-segment shell geometry modeled for human range of motion",
+            "Integrated helmet HUD concept linking directly with spatial gesture commands",
+            "Modular power and actuator routing pathways across torso and gauntlet assemblies",
+            "Additive manufacturing feasibility study using lightweight multi-material composites"
+          ],
+          stack: ["AutoCAD", "Spatial Automation", "Wearable Hardware", "SSVI R&D"],
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`
+        },
+        {
+          id: "gods-eye",
+          title: "God's Eye",
+          category: "AI & Software",
+          shortDesc:
+            "Advanced computer-vision surveillance and multi-node spatial tracking concept for real-time situational awareness.",
+          fullDesc:
+            "God's Eye explores unified optical tracking across distributed camera feeds—fusing spatial coordinate mapping with intelligent object and trajectory awareness for security, aerospace range monitoring, and autonomous environments.",
+          specs: [
+            "Multi-stream optical tracking architecture for real-time spatial awareness",
+            "Unified telemetry dashboard correlating camera feeds with spatial coordinates",
+            "Modular alert and trajectory indexing pipeline for rapid event review",
+            "Designed to interface cleanly with SSVI autonomous hardware nodes"
+          ],
+          stack: ["Computer Vision", "Spatial Tracking", "AI & Software", "Telemetry UI"],
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`
+        },
+        {
+          id: "custom-3d-printing",
+          title: "Custom 3D Printing & Logo Modeling",
+          category: "3D & Design",
+          shortDesc:
+            "Multi-material 3D logo models and bespoke client CAD designs engineered for crisp surface quality and physical durability.",
+          fullDesc:
+            "A production service and design catalog transforming 2D brand identities and client briefs into tactile, multi-color 3D printed artifacts, signage, and custom mechanical components.",
+          specs: [
+            "2D-to-3D extrusion, beveling, and multi-body assembly modeling in CAD",
+            "Multi-material filament color transitions calibrated in Bambu Studio",
+            "Bespoke client prototyping from initial concept sketch to finished physical print",
+            "Optimized layer orientation and surface finishing for exhibition-grade presentation"
+          ],
+          stack: ["Bambu Studio", "AutoCAD", "Multi-Material 3D Printing", "Client CAD"],
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>`
+        },
+        {
+          id: "cyber-safety-initiative",
+          title: "Cyber Safety & Digital Literacy Initiative",
+          category: "Community",
+          shortDesc:
+            "Structured community awareness scripts and educational media tackling phishing links, fake support calls, and OTP scams.",
+          fullDesc:
+            "An accessible digital literacy outreach effort equipping everyday users, families, and students with clear, memorable playbooks to recognize and stop social-engineering fraud before financial or identity loss occurs.",
+          specs: [
+            "Clear, relatable awareness scripts dissecting phishing URLs and spoofed portals",
+            "Scenario breakdowns for fake bank/courier calls and urgency manipulation tactics",
+            "Practical OTP protection guidelines and immediate response checklists",
+            "Formatted for short-form community video delivery using CapCut"
+          ],
+          stack: ["Digital Literacy", "Scriptwriting", "CapCut", "Community Outreach"],
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`
+        }
+      ];
+
+      /* ------------------------------------------------------------------------
+         DOM References
+         ------------------------------------------------------------------------ */
+      const projectsGrid = document.getElementById("projectsGrid");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const modal = document.getElementById("projectModal");
+      const modalClose = document.getElementById("modalClose");
+      const modalIcon = document.getElementById("modalIcon");
+      const modalCategory = document.getElementById("modalCategory");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalSummary = document.getElementById("modalSummary");
+      const modalSpecs = document.getElementById("modalSpecs");
+      const modalStack = document.getElementById("modalStack");
+      const modalPrev = document.getElementById("modalPrev");
+      const modalNext = document.getElementById("modalNext");
+      const modalCounter = document.getElementById("modalCounter");
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+
+      let activeFilter = "All";
+      let currentModalIndex = 0;
+      let lastFocusedTrigger = null;
+
+      /* ------------------------------------------------------------------------
+         Render Project Cards
+         ------------------------------------------------------------------------ */
+      function renderProjects() {
+        const fragment = document.createDocumentFragment();
+
+        projects.forEach((proj, index) => {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "glass-card project-card reveal visible";
+          card.dataset.category = proj.category;
+          card.dataset.index = String(index);
+          card.setAttribute("aria-label", `Inspect ${proj.title} project details`);
+
+          const tagsMarkup = proj.stack
+            .slice(0, 3)
+            .map((tag) => `<span class="project-tag">${tag}</span>`)
+            .join("");
+
+          card.innerHTML = `
+            <div>
+              <div class="project-card-top">
+                <div class="project-icon-box" aria-hidden="true">${proj.icon}</div>
+                <span class="project-cat-badge">${proj.category}</span>
+              </div>
+              <h3 class="project-title" style="margin-top: 18px;">${proj.title}</h3>
+              <p class="project-desc">${proj.shortDesc}</p>
+              <div class="project-tags">${tagsMarkup}</div>
+            </div>
+            <div class="project-footer">
+              <span>View Specifications</span>
+              <span class="project-arrow" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </div>
+          `;
+
+          card.addEventListener("click", () => openModal(index, card));
+          fragment.appendChild(card);
+        });
+
+        projectsGrid.appendChild(fragment);
+      }
+
+      /* ------------------------------------------------------------------------
+         Category Filtering
+         ------------------------------------------------------------------------ */
+      function applyFilter(category) {
+        activeFilter = category;
+        const cards = projectsGrid.querySelectorAll(".project-card");
+
+        cards.forEach((card) => {
+          const matches = category === "All" || card.dataset.category === category;
+          card.classList.toggle("is-hidden", !matches);
+        });
+
+        filterButtons.forEach((btn) => {
+          const isSelected = btn.dataset.filter === category;
+          btn.classList.toggle("active", isSelected);
+          btn.setAttribute("aria-selected", String(isSelected));
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+      });
+
+      /* ------------------------------------------------------------------------
+         Modal Logic (Open, Close, Prev/Next across visible or all projects)
+         ------------------------------------------------------------------------ */
+      function getNavigableIndices() {
+        return projects
+          .map((p, idx) => ({ p, idx }))
+          .filter(({ p }) => activeFilter === "All" || p.category === activeFilter)
+          .map(({ idx }) => idx);
+      }
+
+      function populateModal(index) {
+        const proj = projects[index];
+        currentModalIndex = index;
+
+        modalIcon.innerHTML = proj.icon;
+        modalCategory.textContent = proj.category;
+        modalTitle.textContent = proj.title;
+        modalSummary.textContent = proj.fullDesc;
+
+        modalSpecs.innerHTML = proj.specs
+          .map((spec) => `<li><span class="spec-bullet" aria-hidden="true"></span><span>${spec}</span></li>`)
+          .join("");
+
+        modalStack.innerHTML = proj.stack.map((tech) => `<span>${tech}</span>`).join("");
+
+        const visibleIndices = getNavigableIndices();
+        const pos = visibleIndices.indexOf(index);
+        modalCounter.textContent = `${pos + 1} of ${visibleIndices.length}`;
+      }
+
+      function openModal(index, triggerEl) {
+        lastFocusedTrigger = triggerEl || document.activeElement;
+        populateModal(index);
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === "function") {
+          lastFocusedTrigger.focus();
+        }
+      }
+
+      function stepModal(direction) {
+        const visibleIndices = getNavigableIndices();
+        if (visibleIndices.length === 0) return;
+        const currentPos = visibleIndices.indexOf(currentModalIndex);
+        const nextPos = (currentPos + direction + visibleIndices.length) % visibleIndices.length;
+        populateModal(visibleIndices[nextPos]);
+      }
+
+      modalClose.addEventListener("click", closeModal);
+      modalPrev.addEventListener("click", () => stepModal(-1));
+      modalNext.addEventListener("click", () => stepModal(1));
+
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (!modal.classList.contains("open")) return;
+        if (event.key === "Escape") {
+          closeModal();
+        } else if (event.key === "ArrowLeft") {
+          stepModal(-1);
+        } else if (event.key === "ArrowRight") {
+          stepModal(1);
+        }
+      });
+
+      /* ------------------------------------------------------------------------
+         Mobile Menu Toggle
+         ------------------------------------------------------------------------ */
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mobileDrawer.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      mobileDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileDrawer.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         Scroll Reveal & Footer Year
+         ------------------------------------------------------------------------ */
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+      renderProjects();
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+      } else {
+        document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+      }
+    })();
+  </script>
+</body>
+</html>
